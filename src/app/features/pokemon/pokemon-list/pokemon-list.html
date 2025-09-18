@@ -1,0 +1,79 @@
+<div class="pokedex-container">
+  <!-- Header da Pokédex -->
+  <header class="pokedex-header">
+    <div class="header-content">
+      <h1 class="pokedex-title">
+        <span class="pokeball-icon">⚪</span>
+        Pokédex
+      </h1>
+      <p class="pokedex-subtitle">Descubra todos os Pokémon da primeira geração</p>
+    </div>
+  </header>
+
+  <!-- Filtros e Busca -->
+  <section class="search-section">
+    <div class="search-container">
+      <!-- Busca por nome -->
+      <div class="search-input-group">
+        <input
+          type="text"
+          class="search-input"
+          placeholder="Buscar por nome ou ID..."
+          [value]="searchTerm()"
+          (input)="updateSearchTerm($any($event.target).value)"
+          (keyup.enter)="onSearch()"
+        />
+        <button type="button" class="search-btn" (click)="onSearch()" [disabled]="loading()">🔍</button>
+      </div>
+
+      <!-- Filtro por tipo -->
+      <div class="filter-group">
+        <select class="type-filter" [value]="selectedType()" (change)="updateSelectedType($any($event.target).value)">
+          <option value="">Todos os tipos</option>
+          <option *ngFor="let type of pokemonTypes()" [value]="type">
+            {{ type | titlecase }}
+          </option>
+        </select>
+      </div>
+
+      <!-- Botão Reset -->
+      <button type="button" class="reset-btn" (click)="resetSearch()" [disabled]="loading()">↻ Limpar</button>
+    </div>
+  </section>
+
+  <!-- Loading -->
+  <app-loading *ngIf="loading() && pokemonList().length === 0" message="Carregando Pokémon..." size="60px">
+  </app-loading>
+
+  <!-- Erro -->
+  <div class="error-message" *ngIf="errorMessage()">
+    <div class="error-content">
+      <span class="error-icon">⚠️</span>
+      <p>{{ errorMessage() }}</p>
+      <button type="button" class="retry-btn" (click)="resetSearch()">Tentar Novamente</button>
+    </div>
+  </div>
+
+  <!-- Grid de Pokémon -->
+  <section class="pokemon-grid" *ngIf="filteredPokemon().length > 0">
+    <app-pokemon-card *ngFor="let pokemon of filteredPokemon(); trackBy: trackPokemon" [pokemon]="pokemon">
+    </app-pokemon-card>
+  </section>
+
+  <!-- Botão Carregar Mais -->
+  <div class="load-more-section" *ngIf="canLoadMore()">
+    <button type="button" class="load-more-btn" (click)="loadMore()" [disabled]="loading()">
+      <span *ngIf="!loading()">Carregar Mais Pokémon</span>
+      <span *ngIf="loading()">Carregando...</span>
+    </button>
+  </div>
+
+  <!-- Info da primeira geração -->
+  <footer class="pokedex-footer" *ngIf="!loading() && pokemonList().length > 0">
+    <p>
+      Exibindo {{ filteredPokemon().length }}
+      {{ filteredPokemon().length === 1 ? 'Pokémon' : 'Pokémon' }}
+      <span *ngIf="!searchTerm() && !selectedType()"> da primeira geração </span>
+    </p>
+  </footer>
+</div>

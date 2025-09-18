@@ -1,0 +1,78 @@
+<div class="main-layout">
+  <!-- Header Global -->
+  <header class="app-header">
+    <div class="header-container">
+      <!-- Logo/Brand (clicável) -->
+      <button type="button" class="brand" (click)="goToHome()" aria-label="Voltar para a página inicial">
+        <div class="logo">
+          <span class="logo-icon">🚀</span>
+          <span class="logo-text">
+            <span class="logo-main">Angular</span>
+            <span class="logo-sub">Template</span>
+          </span>
+        </div>
+      </button>
+
+      <!-- Navegação (apenas se autenticado) -->
+      <nav class="main-nav" *ngIf="isAuthenticated()">
+        <button type="button" class="nav-item" (click)="goToDashboard()">
+          <span class="nav-icon">🏠</span>
+          <span class="nav-text">Dashboard</span>
+        </button>
+
+        <button type="button" class="nav-item" (click)="goToPokemon()">
+          <span class="nav-icon">⚪</span>
+          <span class="nav-text">Pokédex</span>
+        </button>
+      </nav>
+
+      <!-- User Menu (se autenticado) ou Login -->
+      <div class="user-section">
+        <div class="user-menu" *ngIf="isAuthenticated(); else loginSection">
+          <div class="user-info">
+            <div class="user-avatar">
+              <img
+                *ngIf="currentUser()?.avatar"
+                [src]="currentUser()!.avatar"
+                [alt]="getUserName()"
+                (error)="onImageError($event)"
+              />
+              <div class="avatar-fallback" style="display: none">
+                {{ getUserInitials() }}
+              </div>
+            </div>
+
+            <div class="user-details">
+              <span class="user-name">{{ getUserName() }}</span>
+              <span class="user-email">{{ currentUser()?.email }}</span>
+            </div>
+          </div>
+
+          <button type="button" class="logout-btn" (click)="logout()" title="Sair">
+            <span class="logout-icon">🚪</span>
+            <span class="logout-text">Sair</span>
+          </button>
+        </div>
+
+        <ng-template #loginSection>
+          <button type="button" class="login-btn" (click)="goToLogin()">
+            <span class="btn-icon">🔑</span>
+            <span class="btn-text">Entrar</span>
+          </button>
+        </ng-template>
+      </div>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main class="main-content">
+    <router-outlet></router-outlet>
+  </main>
+
+  <!-- Footer (opcional) -->
+  <footer class="app-footer" *ngIf="isAuthenticated()">
+    <div class="footer-container">
+      <p class="footer-text">© 2024 Angular Template • Desenvolvido com ❤️ usando Angular {{ '20' }}</p>
+    </div>
+  </footer>
+</div>

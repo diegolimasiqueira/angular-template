@@ -1,0 +1,140 @@
+<div class="dashboard-container">
+  <!-- Header do Dashboard -->
+  <header class="dashboard-header">
+    <div class="header-content">
+      <div class="welcome-section">
+        <h1 class="welcome-title">Olá, {{ getFullName(currentUser()) }}! 👋</h1>
+        <p class="welcome-subtitle">Bem-vindo ao seu dashboard pessoal</p>
+      </div>
+
+      <div class="user-actions">
+        <button class="logout-btn" (click)="onLogout()">
+          <span class="btn-icon">🚪</span>
+          <span class="btn-text">Sair</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Informações do Usuário -->
+  <section class="user-info-section" *ngIf="currentUser()">
+    <div class="user-card">
+      <div class="user-avatar-section">
+        <div class="user-avatar">
+          <img
+            [src]="currentUser()!.avatar"
+            [alt]="getFullName(currentUser())"
+            class="avatar-img"
+            (error)="onImageError($event)"
+          />
+          <div class="avatar-fallback" style="display: none">
+            {{ getInitials(currentUser()) }}
+          </div>
+        </div>
+        <div class="admin-badge" *ngIf="isAdmin()">👑 Admin</div>
+      </div>
+
+      <div class="user-details">
+        <h2 class="user-name">{{ getFullName(currentUser()) }}</h2>
+        <p class="user-email">{{ currentUser()!.email }}</p>
+        <div class="user-meta">
+          <div class="meta-item">
+            <span class="meta-label">ID:</span>
+            <span class="meta-value">#{{ currentUser()!.id }}</span>
+          </div>
+          <div class="meta-item" *ngIf="isAdmin()">
+            <span class="meta-label">Nível:</span>
+            <span class="meta-value admin">Administrador</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cards de Funcionalidades -->
+  <section class="features-section">
+    <h2 class="section-title">Funcionalidades Disponíveis</h2>
+
+    <div class="features-grid">
+      <div class="feature-card" routerLink="/pokemon">
+        <div class="card-icon">⚪</div>
+        <h3 class="card-title">Pokédex</h3>
+        <p class="card-description">Explore a coleção completa de Pokémon da primeira geração</p>
+        <div class="card-footer">
+          <span class="card-link">Explorar →</span>
+        </div>
+      </div>
+
+      <div class="feature-card" routerLink="/home">
+        <div class="card-icon">🏠</div>
+        <h3 class="card-title">Página Inicial</h3>
+        <p class="card-description">Voltar para a página inicial do template</p>
+        <div class="card-footer">
+          <span class="card-link">Ir para Home →</span>
+        </div>
+      </div>
+
+      <div class="feature-card disabled">
+        <div class="card-icon">⚙️</div>
+        <h3 class="card-title">Configurações</h3>
+        <p class="card-description">Personalize suas preferências (em desenvolvimento)</p>
+        <div class="card-footer">
+          <span class="card-link">Em breve...</span>
+        </div>
+      </div>
+
+      <div class="feature-card disabled">
+        <div class="card-icon">📊</div>
+        <h3 class="card-title">Relatórios</h3>
+        <p class="card-description">Visualize estatísticas e métricas (em desenvolvimento)</p>
+        <div class="card-footer">
+          <span class="card-link">Em breve...</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Informações da API -->
+  <section class="api-info-section">
+    <div class="info-card">
+      <div class="info-header">
+        <div class="info-icon">🔗</div>
+        <h3>Integração com ReqRes API</h3>
+      </div>
+      <div class="info-content">
+        <p>
+          Esta autenticação está integrada com a <strong>ReqRes API</strong>, uma API gratuita para testes e
+          demonstrações.
+        </p>
+
+        <div class="api-features">
+          <div class="api-feature">
+            <span class="feature-icon">✅</span>
+            <span>Login funcional</span>
+          </div>
+          <div class="api-feature">
+            <span class="feature-icon">✅</span>
+            <span>Dados de usuário reais</span>
+          </div>
+          <div class="api-feature">
+            <span class="feature-icon">✅</span>
+            <span>Token de autenticação</span>
+          </div>
+          <div class="api-feature">
+            <span class="feature-icon">✅</span>
+            <span>Estado persistente</span>
+          </div>
+        </div>
+
+        <div class="api-link">
+          <a href="https://reqres.in" target="_blank" class="external-link"> Saiba mais sobre ReqRes → </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="dashboard-footer">
+    <p class="footer-text">Dashboard desenvolvido com Angular {{ '20' }} • Template moderno com boas práticas</p>
+  </footer>
+</div>

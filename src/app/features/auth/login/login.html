@@ -1,0 +1,162 @@
+<div class="auth-container">
+  <!-- Background com gradiente -->
+  <div class="auth-background">
+    <div class="gradient-overlay"></div>
+
+    <!-- Elementos decorativos -->
+    <div class="floating-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+    </div>
+  </div>
+
+  <!-- Card de login -->
+  <div class="auth-card">
+    <!-- Header -->
+    <div class="auth-header">
+      <div class="logo-section">
+        <div class="logo-icon">🔐</div>
+        <h1 class="auth-title">Bem-vindo de volta!</h1>
+        <p class="auth-subtitle">Entre na sua conta para continuar</p>
+      </div>
+    </div>
+
+    <!-- Formulário -->
+    <div class="auth-form-container">
+      <!-- Alert de erro -->
+      <div class="error-alert" *ngIf="authError()" [@slideIn]>
+        <div class="error-content">
+          <span class="error-icon">⚠️</span>
+          <span class="error-message">{{ authError() }}</span>
+          <button type="button" class="error-close" (click)="clearError()">×</button>
+        </div>
+      </div>
+
+      <!-- Botão de credenciais de teste -->
+      <div class="test-credentials-section">
+        <button type="button" class="test-credentials-btn" (click)="toggleTestCredentials()">
+          <span class="btn-icon">👤</span>
+          {{ showTestCredentials() ? 'Ocultar' : 'Ver' }} Credenciais de Teste
+        </button>
+
+        <div class="test-credentials-dropdown" *ngIf="showTestCredentials()" [@slideIn]>
+          <h4>Usuários de Demonstração:</h4>
+          <div class="test-user-list">
+            <button
+              *ngFor="let user of testUsers"
+              type="button"
+              class="test-user-item"
+              (click)="fillTestCredentials(user.email)"
+              [attr.aria-label]="'Usar credenciais de ' + user.name"
+            >
+              <div class="user-avatar">{{ user.name.charAt(0) }}</div>
+              <div class="user-info">
+                <span class="user-name">{{ user.name }}</span>
+                <span class="user-email">{{ user.email }}</span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Formulário de login -->
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="auth-form">
+        <!-- Campo Email -->
+        <div class="form-group">
+          <label for="email" class="form-label">
+            <span class="label-text">Email</span>
+            <span class="label-required">*</span>
+          </label>
+          <div class="input-container">
+            <span class="input-icon">📧</span>
+            <input
+              id="email"
+              type="email"
+              formControlName="email"
+              placeholder="seu@email.com"
+              class="form-input"
+              [class.error]="hasFieldError('email')"
+              autocomplete="email"
+            />
+          </div>
+          <div class="field-error" *ngIf="hasFieldError('email')">
+            {{ getFieldError('email') }}
+          </div>
+        </div>
+
+        <!-- Campo Senha -->
+        <div class="form-group">
+          <label for="password" class="form-label">
+            <span class="label-text">Senha</span>
+            <span class="label-required">*</span>
+          </label>
+          <div class="input-container">
+            <span class="input-icon">🔒</span>
+            <input
+              id="password"
+              [type]="showPassword() ? 'text' : 'password'"
+              formControlName="password"
+              placeholder="Digite sua senha"
+              class="form-input"
+              [class.error]="hasFieldError('password')"
+              autocomplete="current-password"
+            />
+            <button type="button" class="password-toggle" (click)="togglePasswordVisibility()">
+              {{ showPassword() ? '🙈' : '👁️' }}
+            </button>
+          </div>
+          <div class="field-error" *ngIf="hasFieldError('password')">
+            {{ getFieldError('password') }}
+          </div>
+        </div>
+
+        <!-- Checkbox Lembrar -->
+        <div class="form-group checkbox-group">
+          <label class="checkbox-label">
+            <input type="checkbox" formControlName="rememberMe" class="checkbox-input" />
+            <span class="checkbox-custom"></span>
+            <span class="checkbox-text">Lembrar de mim</span>
+          </label>
+
+          <a href="#" class="forgot-password-link"> Esqueci minha senha </a>
+        </div>
+
+        <!-- Botão de Login -->
+        <div class="form-actions">
+          <button type="submit" class="login-btn" [disabled]="isLoading() || loginForm.invalid">
+            <span *ngIf="!isLoading()" class="btn-content">
+              <span class="btn-icon">🚀</span>
+              <span class="btn-text">Entrar</span>
+            </span>
+            <app-loading *ngIf="isLoading()" message="Entrando..." size="20px"> </app-loading>
+          </button>
+        </div>
+      </form>
+
+      <!-- Link para registro -->
+      <div class="auth-footer">
+        <p class="register-text">
+          Não tem uma conta?
+          <button type="button" class="register-link" (click)="goToRegister()">Criar conta</button>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Informações adicionais -->
+  <div class="auth-info">
+    <div class="info-card">
+      <h3>💡 Credenciais Funcionais</h3>
+      <p>
+        Sistema de autenticação totalmente funcional! Clique em "Ver Credenciais de Teste" para preenchimento
+        automático.
+      </p>
+    </div>
+
+    <div class="info-card">
+      <h3>🔒 Segurança</h3>
+      <p>Esta é uma demonstração usando ReqRes API. Em produção, use HTTPS e tokens seguros.</p>
+    </div>
+  </div>
+</div>

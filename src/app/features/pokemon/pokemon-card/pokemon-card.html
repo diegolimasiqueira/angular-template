@@ -1,0 +1,38 @@
+<div class="pokemon-card" [class.clickable]="showDetails">
+  <div class="pokemon-header">
+    <span class="pokemon-id">{{ formatId(pokemon.id) }}</span>
+    <div class="pokemon-types">
+      <span *ngFor="let type of pokemon.types" class="type-badge" [style.background-color]="getTypeColor(type)">
+        {{ type | titlecase }}
+      </span>
+    </div>
+  </div>
+
+  <div class="pokemon-image-container">
+    <img
+      [src]="pokemon.image"
+      [alt]="pokemon.name"
+      class="pokemon-image"
+      (error)="$any($event.target).src = '/assets/images/pokemon-placeholder.svg'"
+    />
+  </div>
+
+  <div class="pokemon-info">
+    <h3 class="pokemon-name">{{ pokemon.name }}</h3>
+
+    <div class="pokemon-stats" *ngIf="showDetails">
+      <div class="stat-item">
+        <span class="stat-label">Altura:</span>
+        <span class="stat-value">{{ (pokemon.height / 10).toFixed(1) }}m</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">Peso:</span>
+        <span class="stat-value">{{ (pokemon.weight / 10).toFixed(1) }}kg</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="pokemon-actions" *ngIf="showDetails">
+    <button class="details-btn" [routerLink]="['/pokemon', pokemon.id]" type="button">Ver Detalhes</button>
+  </div>
+</div>

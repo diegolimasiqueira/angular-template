@@ -1,0 +1,159 @@
+<div class="pokemon-details-container">
+  <!-- Loading -->
+  <app-loading *ngIf="loading()" message="Carregando detalhes..." [fullscreen]="true" size="60px"> </app-loading>
+
+  <!-- Erro -->
+  <div class="error-container" *ngIf="error() && !loading()">
+    <div class="error-content">
+      <span class="error-icon">❌</span>
+      <h2>{{ error() }}</h2>
+      <button type="button" class="back-btn" (click)="goBack()">← Voltar à Pokédex</button>
+    </div>
+  </div>
+
+  <!-- Detalhes do Pokémon -->
+  <div class="pokemon-details" *ngIf="pokemon() && !loading()">
+    <!-- Header com navegação -->
+    <header class="details-header">
+      <button type="button" class="nav-btn back-btn" (click)="goBack()">← Pokédex</button>
+
+      <div class="navigation-controls">
+        <button type="button" class="nav-btn prev-btn" (click)="goToPrevious()" [disabled]="!canGoPrevious()">
+          ‹ Anterior
+        </button>
+
+        <button type="button" class="nav-btn next-btn" (click)="goToNext()" [disabled]="!canGoNext()">Próximo ›</button>
+      </div>
+    </header>
+
+    <!-- Card principal do Pokémon -->
+    <main class="pokemon-card-main">
+      <div class="pokemon-header-info">
+        <div class="pokemon-title-section">
+          <span class="pokemon-id">{{ formatId(pokemon()!.id) }}</span>
+          <h1 class="pokemon-name">{{ pokemon()!.name | titlecase }}</h1>
+        </div>
+
+        <div class="pokemon-types">
+          <span
+            *ngFor="let type of pokemon()!.types"
+            class="type-badge"
+            [style.background-color]="getTypeColor(type.type.name)"
+          >
+            {{ type.type.name | titlecase }}
+          </span>
+        </div>
+      </div>
+
+      <div class="pokemon-main-content">
+        <!-- Imagem principal -->
+        <div class="pokemon-image-section">
+          <div class="image-container">
+            <img
+              [src]="getBestImage(pokemon()!)"
+              [alt]="pokemon()!.name"
+              class="pokemon-main-image"
+              (error)="$any($event.target).src = '/assets/images/pokemon-placeholder.svg'"
+            />
+          </div>
+        </div>
+
+        <!-- Informações básicas -->
+        <div class="pokemon-info-section">
+          <!-- Descrição -->
+          <div class="description-card">
+            <h3>Descrição</h3>
+            <p class="pokemon-description">{{ description() }}</p>
+          </div>
+
+          <!-- Características físicas -->
+          <div class="physical-stats">
+            <div class="stat-card">
+              <div class="stat-icon">📏</div>
+              <div class="stat-info">
+                <span class="stat-label">Altura</span>
+                <span class="stat-value">{{ formatHeight(pokemon()!.height) }}</span>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon">⚖️</div>
+              <div class="stat-info">
+                <span class="stat-label">Peso</span>
+                <span class="stat-value">{{ formatWeight(pokemon()!.weight) }}</span>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon">⭐</div>
+              <div class="stat-info">
+                <span class="stat-label">Experiência</span>
+                <span class="stat-value">{{ pokemon()!.base_experience }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Estatísticas de batalha -->
+    <section class="battle-stats-section">
+      <h2 class="section-title">Estatísticas de Batalha</h2>
+      <div class="stats-grid">
+        <div *ngFor="let stat of pokemon()!.stats" class="stat-bar-container">
+          <div class="stat-info">
+            <span class="stat-name">{{ getStatName(stat.stat.name) }}</span>
+            <span class="stat-value">{{ stat.base_stat }}</span>
+          </div>
+          <div class="stat-bar-background">
+            <div
+              class="stat-bar-fill"
+              [style.width.%]="(stat.base_stat / 255) * 100"
+              [style.background-color]="getStatColor(stat.base_stat)"
+            ></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Habilidades -->
+    <section class="abilities-section">
+      <h2 class="section-title">Habilidades</h2>
+      <div class="abilities-grid">
+        <div
+          *ngFor="let ability of pokemon()!.abilities"
+          class="ability-card"
+          [class.hidden-ability]="ability.is_hidden"
+        >
+          <div class="ability-info">
+            <span class="ability-name">{{ ability.ability.name | titlecase }}</span>
+            <span class="ability-type" *ngIf="ability.is_hidden">Oculta</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Galeria de sprites -->
+    <section class="sprites-section">
+      <h2 class="section-title">Galeria</h2>
+      <div class="sprites-grid">
+        <div class="sprite-card" *ngIf="pokemon()!.sprites.front_default">
+          <img [src]="pokemon()!.sprites.front_default" alt="Frente Normal" />
+          <span class="sprite-label">Normal</span>
+        </div>
+        <div class="sprite-card" *ngIf="pokemon()!.sprites.front_shiny">
+          <img [src]="pokemon()!.sprites.front_shiny" alt="Frente Shiny" />
+          <span class="sprite-label">Shiny</span>
+        </div>
+        <div class="sprite-card" *ngIf="pokemon()!.sprites.back_default">
+          <img [src]="pokemon()!.sprites.back_default" alt="Costas Normal" />
+          <span class="sprite-label">Costas</span>
+        </div>
+        <div class="sprite-card" *ngIf="pokemon()!.sprites.back_shiny">
+          <img [src]="pokemon()!.sprites.back_shiny" alt="Costas Shiny" />
+          <span class="sprite-label">Costas Shiny</span>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
